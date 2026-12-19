@@ -19,7 +19,15 @@ h1,h2{letter-spacing:-.035em}h1{font-size:clamp(29px,3.15vw,46px);line-height:1.
 @media(max-width:760px){header{height:auto;flex-wrap:wrap;padding-top:8px}nav{order:4;width:100%;justify-content:space-between;margin-top:5px;gap:0}#searchToggle{margin-left:auto}main{display:block;position:relative;padding:26px 0;text-align:left}h1{max-width:65%;font-size:clamp(22px,5vw,31px)}.owl{position:absolute;right:-1%;top:16px;width:34%;max-width:140px}main p,.quick{display:none}#finder{margin-top:24px}#finder input{font-size:16px}#finder button:last-child{padding:8px 15px}.actions{margin:0}.actions .light{flex:none;font-size:16px}.grid{grid-template-columns:1fr;gap:10px}.card{gap:16px;padding:12px 18px}.card b{font-size:20px}h2{font-size:24px}section{padding:24px 0}footer{padding:18px 0}footer p{font-size:14px}#panel{max-height:65dvh}label{font-size:17px}dialog{padding:24px}#values,#check{min-height:0}}
 @media(max-width:360px){nav{font-size:14px}#finder button:first-child{display:none}}
 @media(max-width:760px){.actions{justify-content:start}.owl{max-height:130px;object-fit:contain}h1 em{font-size:1.12em}.grid{margin-top:12px}#finder{max-width:none}}
-@media(min-width:761px){main{text-align:left}.card svg{flex-shrink:0}}</style>
+@media(min-width:761px){main{text-align:left}.card svg{flex-shrink:0}}#values details{--indent:7.6em;padding:0 22px}
+#values summary{display:grid;grid-template-columns:1em 4.6em minmax(0,1fr);gap:1em;align-items:baseline;list-style:none;padding:17px 0}
+#values summary::-webkit-details-marker{display:none}
+#values summary::before{content:"";width:.42em;height:.42em;border:solid #385381;border-width:0 2px 2px 0;transform:translate(.13em,-.15em) rotate(-45deg);transition:transform 220ms ease-out}
+#values details[open] summary::before{transform:translate(.13em,-.25em) rotate(45deg)}
+#values summary em{margin:0;white-space:nowrap}
+#values details p{margin:0 0 0 var(--indent);padding-bottom:18px}
+@media(max-width:700px){#values details{--indent:6em;padding:0 10px;font-size:16px}#values summary{grid-template-columns:.8em 4.2em minmax(0,1fr);gap:.5em;line-height:1.55}}
+@media(max-width:360px){#values summary{grid-template-columns:.8em 1fr}#values summary span{grid-column:2}#values details{--indent:1.3em}}</style>
 <div><header><a href="#"><img src="서울특별시교육청_로고.png" alt="서울특별시교육청"></a><nav><a href="#guide">대상별 가이드</a><a href="#values">5대 핵심 가치</a><a href="#check">자가 점검</a></nav><button id="searchToggle" aria-label="원문 검색" aria-expanded="false" aria-controls="panel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg></button><a class="btn" download href="AI·에듀테크_가이드라인.pdf"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>PDF 다운로드</a></header><aside id="panel" hidden><div class="row"><input type="search" aria-label="가이드라인 검색어" placeholder="원문에서 검색하기 (예: 개인정보)"><button id="closeSearch">닫기</button></div><p id="status" role="status"></p><div id="hits"></div></aside></div>
 <div class="hero"><main><div><span class="tag">서울특별시교육청　/　v1.0</span>
 <h1><em>AI·에듀테크</em><br>공교육 도입 및 활용 가이드라인</h1><p>학교와 가정에서 AI를 안전하게 활용하는 방법을 찾아보세요.</p>
@@ -50,7 +58,7 @@ const f=$('#check form')
 ['포용성','모두가 참여할 수 있나요?','기기나 계정이 없는 학생도 같은 목표에 도달할 수 있도록 종이 자료나 모둠 활동을 준비하세요.','AI를 쓸 수 없는 친구도 함께할 방법이 있나요?'],
 ['안전성','어떤 정보를 보호해야 하나요?','질문에 개인을 알아볼 수 있는 정보가 있는지 살펴보세요. 유해한 답변이 나오면 사용을 멈추고 선생님께 알리세요.','질문과 첨부 파일에서 개인정보를 뺐나요?'],
 ['투명성','AI가 도운 부분을 어떻게 알리나요?','사용한 도구와 목적, 답변을 반영하거나 수정한 부분을 기록하고 결과물에 표시하세요.','AI를 사용한 과정을 어디에 기록할지 정했나요?']].forEach(([v,q,a,t])=>{
-$('#values').insertAdjacentHTML('beforeend','<details><summary><em>'+v+'</em>'+q+'</summary><p>'+a+'</p></details>')
+$('#values').insertAdjacentHTML('beforeend','<details><summary><em>'+v+'</em><span>'+q+'</span></summary><p>'+a+'</p></details>')
 f.insertAdjacentHTML('beforeend','<label><input type="checkbox">'+t+'</label>')})
 function update(){let n=f.querySelectorAll(':checked').length;$('progress').value=n;$('strong').textContent=n+' / 5 확인'+(n===5?' · 점검을 마쳤어요!':'')}
 f.onchange=update;f.onreset=()=>setTimeout(update);update()
